@@ -133,7 +133,7 @@ export function ProductDetailContent({
           <dl className="detail-list">
             <div><dt>{t.price}</dt><dd>JPY {product.priceYen.toLocaleString()}</dd></div>
             <div><dt>{t.weight}</dt><dd>{product.weight}</dd></div>
-            <div><dt>{t.shelfLife}</dt><dd>{product.shelfLife}</dd></div>
+            <div><dt>{t.shelfLife}</dt><dd>{product.shelfLife[language]}</dd></div>
             <div><dt>{t.origin}</dt><dd>{product.origin[language]}</dd></div>
           </dl>
           <Link

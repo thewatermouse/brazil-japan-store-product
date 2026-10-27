@@ -17,7 +17,7 @@ export type Product = {
   priceYen: number;
   shippingWeightGrams: number;
   weight: string;
-  shelfLife: string;
+  shelfLife: LocalizedText;
   origin: LocalizedText;
 };
 
@@ -64,7 +64,7 @@ export const products: Product[] = [
     priceYen: 3980,
     shippingWeightGrams: 120,
     weight: "30ml",
-    shelfLife: "24 meses",
+    shelfLife: { pt: "24 meses", ja: "24か月" },
     origin: { pt: "Minas Gerais, Brasil", ja: "ブラジル ミナスジェライス州" }
   },
   {
@@ -95,7 +95,7 @@ export const products: Product[] = [
     priceYen: 1680,
     shippingWeightGrams: 260,
     weight: "200g",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Cerrado Mineiro, Brasil", ja: "ブラジル セラード ミネイロ" }
   },
   {
@@ -125,7 +125,7 @@ export const products: Product[] = [
     priceYen: 2280,
     shippingWeightGrams: 140,
     weight: "100g",
-    shelfLife: "18 meses",
+    shelfLife: { pt: "18 meses", ja: "18か月" },
     origin: { pt: "Pará, Brasil", ja: "ブラジル パラー州" }
   },
 
@@ -161,7 +161,7 @@ export const products: Product[] = [
     priceYen: 1680,
     shippingWeightGrams: 280,
     weight: "250g",
-    shelfLife: "8 meses (val. 18/10/2026)",
+    shelfLife: { pt: "Consulte o rótulo do lote", ja: "ロットのラベルをご確認ください" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -198,7 +198,7 @@ export const products: Product[] = [
     priceYen: 1680,
     shippingWeightGrams: 100,
     weight: "80g",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -235,7 +235,7 @@ export const products: Product[] = [
     priceYen: 1580,
     shippingWeightGrams: 100,
     weight: "80g",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -271,7 +271,7 @@ export const products: Product[] = [
     priceYen: 1280,
     shippingWeightGrams: 80,
     weight: "45g",
-    shelfLife: "18 meses",
+    shelfLife: { pt: "18 meses", ja: "18か月" },
     origin: { pt: "Amazônia, Brasil", ja: "ブラジル アマゾン" }
   },
 
@@ -307,7 +307,7 @@ export const products: Product[] = [
     priceYen: 2480,
     shippingWeightGrams: 200,
     weight: "30 unidades (150g aprox.)",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Brasil / Peru", ja: "ブラジル・ペルー" }
   },
 
@@ -343,7 +343,7 @@ export const products: Product[] = [
     priceYen: 1980,
     shippingWeightGrams: 240,
     weight: "200g",
-    shelfLife: "24 meses",
+    shelfLife: { pt: "24 meses", ja: "24か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -380,7 +380,7 @@ export const products: Product[] = [
     priceYen: 1980,
     shippingWeightGrams: 280,
     weight: "250g",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Altinópolis, São Paulo, Brasil", ja: "ブラジル サンパウロ州 アルチノポリス" }
   },
 
@@ -416,7 +416,7 @@ export const products: Product[] = [
     priceYen: 3980,
     shippingWeightGrams: 120,
     weight: "30ml",
-    shelfLife: "24 meses",
+    shelfLife: { pt: "24 meses", ja: "24か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -452,7 +452,7 @@ export const products: Product[] = [
     priceYen: 4480,
     shippingWeightGrams: 120,
     weight: "30ml",
-    shelfLife: "24 meses",
+    shelfLife: { pt: "24 meses", ja: "24か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -489,7 +489,7 @@ export const products: Product[] = [
     priceYen: 2680,
     shippingWeightGrams: 280,
     weight: "250g",
-    shelfLife: "12 meses",
+    shelfLife: { pt: "12 meses", ja: "12か月" },
     origin: { pt: "Brasil", ja: "ブラジル" }
   },
 
@@ -525,7 +525,7 @@ export const products: Product[] = [
     priceYen: 1980,
     shippingWeightGrams: 280,
     weight: "250g",
-    shelfLife: "8 meses (val. 16/11/2026)",
+    shelfLife: { pt: "Consulte o rótulo do lote", ja: "ロットのラベルをご確認ください" },
     origin: { pt: "Amazônia, Brasil", ja: "ブラジル アマゾン" }
   }
 ];
