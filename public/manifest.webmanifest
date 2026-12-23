@@ -1,17 +1,15 @@
 {
   "name": "Nippon Brasil Select",
   "short_name": "Brasil Select",
-  "description": "Bilingual storefront for Brazilian products sold to customers in Japan.",
-  "start_url": "/brazil-japan-store-product/",
-  "scope": "/brazil-japan-store-product/",
+  "description": "Loja bilíngue de produtos brasileiros para o Japão. ブラジルの自然派食品を日本へ。",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#efe5d3",
   "theme_color": "#28553f",
   "icons": [
-    {
-      "src": "/brazil-japan-store-product/icons/store-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

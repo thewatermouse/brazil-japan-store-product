@@ -51,13 +51,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
             datePublished: guide.date,
             dateModified: guide.date,
             inLanguage: "pt-BR",
-            image: `${siteUrl}/og/storefront-og.svg`,
+            image: `${siteUrl}/og/storefront-og.png`,
             mainEntityOfPage: `${siteUrl}/guides/${guide.slug}/`,
             author: { "@type": "Organization", name: "Nippon Brasil Select" },
             publisher: {
               "@type": "Organization",
               name: "Nippon Brasil Select",
-              logo: { "@type": "ImageObject", url: `${siteUrl}/icons/store-icon.svg` }
+              logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` }
             }
           },
           {

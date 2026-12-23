@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Nippon Brasil Select"
   },
   description:
-    "Client-facing bilingual storefront for Brazilian propolis, coffee, and acai products sold to customers in Japan.",
+    "Própolis verde, café, castanhas e chocolate do Brasil, entregues no Japão. ブラジルの自然派食品を日本へお届け。",
   keywords: [
     "Brazilian products Japan",
     "Brazilian coffee Japan",
@@ -43,10 +43,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Nippon Brasil Select",
     description:
-      "Bilingual storefront for Brazilian coffee, propolis, and acai shipped to customers in Japan.",
+      "Própolis verde, café, castanhas e chocolate do Brasil, entregues no Japão. ブラジルの自然派食品を日本へお届け。",
     images: [
       {
-        url: `${siteUrl}/og/storefront-og.svg`,
+        url: `${siteUrl}/og/storefront-og.png`,
         width: 1200,
         height: 630,
         alt: "Nippon Brasil Select"
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nippon Brasil Select",
     description:
-      "Bilingual storefront for Brazilian coffee, propolis, and acai shipped to customers in Japan.",
-    images: [`${siteUrl}/og/storefront-og.svg`]
+      "Própolis verde, café, castanhas e chocolate do Brasil, entregues no Japão. ブラジルの自然派食品を日本へお届け。",
+    images: [`${siteUrl}/og/storefront-og.png`]
   }
 };
 

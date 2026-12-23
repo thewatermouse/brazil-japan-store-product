@@ -28,7 +28,7 @@ export function buildMetadata({
   description,
   path = "/",
   language = "pt",
-  imagePath = "/og/storefront-og.svg",
+  imagePath = "/og/storefront-og.png",
   noIndex = false
 }: MetadataInput): Metadata {
   const canonical = localizedSiteUrl(path, language);

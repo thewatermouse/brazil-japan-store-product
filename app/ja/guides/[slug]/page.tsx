@@ -51,13 +51,13 @@ export default async function JapaneseGuidePage({ params }: GuidePageProps) {
             datePublished: guide.date,
             dateModified: guide.date,
             inLanguage: "ja-JP",
-            image: `${siteUrl}/og/storefront-og.svg`,
+            image: `${siteUrl}/og/storefront-og.png`,
             mainEntityOfPage: localizedSiteUrl(`/guides/${guide.slug}`, "ja"),
             author: { "@type": "Organization", name: "Nippon Brasil Select" },
             publisher: {
               "@type": "Organization",
               name: "Nippon Brasil Select",
-              logo: { "@type": "ImageObject", url: `${siteUrl}/icons/store-icon.svg` }
+              logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` }
             }
           },
           {
