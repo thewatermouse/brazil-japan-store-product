@@ -1,5 +1,18 @@
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+// Measurement IDs are public (visible in page source), so the production
+// defaults live here and need no hosting env vars. The env var still wins when
+// set. The GitHub Pages mirror (NEXT_PUBLIC_BASE_PATH is set only there) gets
+// no default, so it never pollutes the production property.
+const isMirrorBuild = Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
+
+const DEFAULT_GA_MEASUREMENT_ID = "G-5EC0TNYC2H";
+const DEFAULT_META_PIXEL_ID = "";
+
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
+  (isMirrorBuild ? "" : DEFAULT_GA_MEASUREMENT_ID);
+export const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+  (isMirrorBuild ? "" : DEFAULT_META_PIXEL_ID);
 
 export const isAnalyticsEnabled = Boolean(GA_MEASUREMENT_ID);
 export const isPixelEnabled = Boolean(META_PIXEL_ID);
