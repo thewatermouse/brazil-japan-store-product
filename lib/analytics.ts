@@ -5,7 +5,7 @@
 const isMirrorBuild = Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
 
 const DEFAULT_GA_MEASUREMENT_ID = "G-5EC0TNYC2H";
-const DEFAULT_META_PIXEL_ID = "";
+const DEFAULT_META_PIXEL_ID = "1188537577205925";
 
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
