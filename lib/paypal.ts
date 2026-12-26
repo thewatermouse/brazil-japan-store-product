@@ -1,6 +1,6 @@
 import { getCartKitDiscount } from "@/data/kits";
 import { getProductBySlug } from "@/data/products";
-import { shippingEstimateTiers } from "@/data/store";
+import { getShippingYen } from "@/data/store";
 import type { CartLine, CheckoutCustomer } from "@/lib/cart";
 
 const paypalBaseUrl =
@@ -87,13 +87,14 @@ export function normalizeCheckoutPayload(payload: {
 
   const itemTotal = validLines.reduce((sum, line) => sum + line.lineTotal, 0);
   const totalWeight = validLines.reduce((sum, line) => sum + line.lineWeight, 0);
-  const shippingTotal =
-    shippingEstimateTiers.find((tier) => totalWeight <= tier.maxWeightGrams)?.estimatedYen ?? 0;
 
   // Bundle discount is recomputed here from the cart contents (not trusted from
   // the client), capped so it can never exceed the item total.
   const { discountYen } = getCartKitDiscount(cart);
   const discountTotal = Math.min(Math.max(0, discountYen), itemTotal);
+
+  // Shipping is free once the discounted products total reaches the threshold.
+  const shippingTotal = getShippingYen(totalWeight, itemTotal - discountTotal);
 
   return {
     amountTotal: itemTotal + shippingTotal - discountTotal,

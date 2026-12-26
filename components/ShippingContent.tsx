@@ -2,38 +2,42 @@
 
 import { useLanguage } from "@/components/LanguageProvider";
 import type { Language } from "@/data/products";
-import { shippingEstimateTiers } from "@/data/store";
+import { freeShippingThresholdYen, shippingEstimateTiers } from "@/data/store";
 
 const copy = {
   pt: {
     eyebrow: "Frete e entrega",
     title: "Como funciona o envio para o Japão.",
-    lead: "Para MVP, a loja trabalha com uma tabela simples por faixa de peso. Isso deixa o cliente mais orientado e evita surpresa no pedido inicial.",
+    lead: `O frete é calculado pelo peso do pedido e reflete o custo real do envio internacional. Pedidos com JPY ${freeShippingThresholdYen.toLocaleString()} ou mais em produtos têm frete grátis.`,
     cards: [
-      { title: "Pedidos pequenos", text: "O foco inicial é em produtos leves, estáveis e adequados para envio internacional ao consumidor final." },
-      { title: "Prazo estimado", text: "O prazo varia conforme estoque e método de envio, mas a loja sempre comunica isso antes da confirmação final." },
-      { title: "Pedido maior", text: "Compras em quantidade, kits e presentes podem ser tratadas pelo canal comercial para definir a melhor expedição." }
+      { title: "Enviado do Brasil", text: "Todos os pedidos saem do Brasil pelos Correios (Exporta Fácil), com código de rastreio enviado por email." },
+      { title: "Prazo", text: "Cerca de 18 a 22 dias úteis após a postagem, variando com o desembaraço aduaneiro no Japão." },
+      { title: "Frete grátis", text: `Pedidos com JPY ${freeShippingThresholdYen.toLocaleString()} ou mais em produtos (já com o desconto de kit) não pagam frete. Kits e compras em quantidade ajudam a chegar lá.` }
     ],
-    tableTitle: "Tabela inicial de frete estimado",
+    tableTitle: "Frete por peso do pedido",
     weight: "Peso total do pedido",
-    price: "Frete estimado",
+    price: "Frete",
     upTo: "até",
-    note: "Esses valores são uma referência operacional inicial. A confirmação final depende da modalidade de envio e da cotação logística do momento."
+    freeRow: `Pedido com JPY ${freeShippingThresholdYen.toLocaleString()} ou mais em produtos`,
+    freeValue: "Grátis",
+    note: "Valores em ienes, calculados a partir da tabela dos Correios. Podem ser reajustados conforme câmbio e tarifa."
   },
   ja: {
     eyebrow: "配送について",
     title: "日本向け配送の考え方。",
-    lead: "MVP段階では、重量帯ごとのシンプルな送料目安を採用しています。最初の注文で不透明さを減らすためです。",
+    lead: `送料は注文の重量に応じた実費です。商品代金が JPY ${freeShippingThresholdYen.toLocaleString()} 以上のご注文は送料無料です。`,
     cards: [
-      { title: "小口注文中心", text: "初期段階では、軽量で常温配送しやすい商品を中心に扱います。" },
-      { title: "発送目安", text: "在庫状況と配送方法によって変動しますが、最終確定前に必ず案内します。" },
-      { title: "まとめ買い", text: "数量の多い注文やギフト用途は、個別に最適な発送方法を相談できます。" }
+      { title: "ブラジルから発送", text: "すべてのご注文はブラジルから郵便（Correios Exporta Fácil）で発送し、追跡番号をメールでお知らせします。" },
+      { title: "お届けまで", text: "発送後およそ18〜22営業日です。日本での通関状況により前後します。" },
+      { title: "送料無料", text: `商品代金（セット割引後）が JPY ${freeShippingThresholdYen.toLocaleString()} 以上のご注文は送料無料です。セットやまとめ買いがおすすめです。` }
     ],
-    tableTitle: "初期送料テーブル",
+    tableTitle: "重量別の送料",
     weight: "注文総重量",
-    price: "送料目安",
+    price: "送料",
     upTo: "〜",
-    note: "あくまで初期の目安です。最終金額は配送方法と実際の見積でご案内します。"
+    freeRow: `商品代金 JPY ${freeShippingThresholdYen.toLocaleString()} 以上`,
+    freeValue: "無料",
+    note: "金額は郵便料金表をもとにした日本円換算で、為替や料金改定により変更される場合があります。"
   }
 } as const;
 
@@ -71,6 +75,10 @@ export function ShippingContent({ language: forcedLanguage }: { language?: Langu
                 <span>JPY {tier.estimatedYen.toLocaleString()}</span>
               </div>
             ))}
+            <div className="shipping-table-row">
+              <strong>{t.freeRow}</strong>
+              <strong>{t.freeValue}</strong>
+            </div>
           </div>
           <p>{t.note}</p>
         </section>

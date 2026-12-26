@@ -20,7 +20,7 @@ const copy = {
       },
       {
         title: "Envio e prazos",
-        text: "Os pedidos são enviados por correio internacional com rastreio. O prazo típico é de 10 a 20 dias úteis após a postagem, variando conforme a modalidade e o desembaraço aduaneiro. O código de rastreio é enviado por email."
+        text: "Os pedidos são enviados por correio internacional com rastreio. O prazo típico é de 18 a 22 dias úteis após a postagem, variando conforme o desembaraço aduaneiro no Japão. O código de rastreio é enviado por email."
       },
       {
         title: "Alfândega e importação pessoal no Japão",
@@ -56,7 +56,7 @@ const copy = {
       },
       {
         title: "配送と納期",
-        text: "ご注文は追跡番号付きの国際郵便で発送します。発送後の目安は10〜20営業日で、配送方法や通関状況により変動します。追跡番号はメールでお知らせします。"
+        text: "ご注文は追跡番号付きの国際郵便で発送します。発送後の目安は18〜22営業日で、日本での通関状況により変動します。追跡番号はメールでお知らせします。"
       },
       {
         title: "通関と個人輸入について",

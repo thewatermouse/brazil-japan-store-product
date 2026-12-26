@@ -8,7 +8,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { trackEvent, type PurchaseItem } from "@/lib/analytics";
 import { getCartKitDiscount } from "@/data/kits";
 import { getProductBySlug, products, visibleProducts, type Language } from "@/data/products";
-import { shippingEstimateTiers, storeContact } from "@/data/store";
+import { freeShippingThresholdYen, getShippingYen, storeContact } from "@/data/store";
 import { assetPath } from "@/lib/asset-path";
 import type { CartLine, CheckoutCustomer } from "@/lib/cart";
 import { emptyCheckoutCustomer } from "@/lib/cart";
@@ -114,8 +114,9 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       notes: "Observações",
       subtotal: "Subtotal",
       discount: "Desconto do kit",
-      shippingEstimate: "Frete estimado",
-      total: "Total estimado",
+      shippingEstimate: "Frete",
+      free: "Grátis",
+      total: "Total",
       email: "Enviar por email",
       whatsapp: "Enviar por WhatsApp",
       paypal: "Pagar com PayPal",
@@ -129,7 +130,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       placeholderPostalCode: "000-0000",
       placeholderCity: "Tokyo, Osaka, Kyoto...",
       placeholderNotes: "Dúvidas, horário de entrega, pedido maior...",
-      shippingNote: "Estimativa preliminar por faixa de peso. A confirmação final depende da cotação real de frete internacional via Correios/operação logística."
+      shippingNote: `O frete é calculado pelo peso do pedido. Enviamos do Brasil pelos Correios, com rastreio, em cerca de 18 a 22 dias úteis. Frete grátis a partir de JPY ${freeShippingThresholdYen.toLocaleString()} em produtos.`
     },
     ja: {
       eyebrow: "注文を始める",
@@ -149,8 +150,9 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       notes: "ご要望",
       subtotal: "商品小計",
       discount: "セット割引",
-      shippingEstimate: "送料目安",
-      total: "概算合計",
+      shippingEstimate: "送料",
+      free: "無料",
+      total: "合計",
       email: "メールで送る",
       whatsapp: "WhatsAppで送る",
       paypal: "PayPalで支払う",
@@ -164,18 +166,26 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       placeholderPostalCode: "000-0000",
       placeholderCity: "Tokyo, Osaka, Kyoto...",
       placeholderNotes: "配送希望、まとめ買い、質問など",
-      shippingNote: "重量帯による初期目安です。最終的な送料は国際配送の実見積でご案内します。"
+      shippingNote: `送料は注文の重量で決まります。ブラジルから追跡番号付きの国際郵便で発送し、お届けまで約18〜22営業日です。商品代金が JPY ${freeShippingThresholdYen.toLocaleString()} 以上で送料無料です。`
     }
   } as const;
 
   const t = copy[language];
   const subtotal = validLines.reduce((sum, line) => sum + line.lineTotal, 0);
   const totalWeightGrams = validLines.reduce((sum, line) => sum + line.lineWeight, 0);
-  const shippingEstimate =
-    shippingEstimateTiers.find((tier) => totalWeightGrams <= tier.maxWeightGrams)?.estimatedYen ?? null;
   const { discountYen } = getCartKitDiscount(cart);
   const discount = Math.min(Math.max(0, discountYen), subtotal);
-  const total = subtotal - discount + (shippingEstimate ?? 0);
+  const merchandise = subtotal - discount;
+  const shippingEstimate = getShippingYen(totalWeightGrams, merchandise);
+  const shippingLabel = shippingEstimate > 0 ? `JPY ${shippingEstimate.toLocaleString()}` : t.free;
+  const freeShippingRemaining = Math.max(0, freeShippingThresholdYen - merchandise);
+  const freeShippingHint =
+    merchandise > 0 && freeShippingRemaining > 0
+      ? language === "pt"
+        ? `Faltam JPY ${freeShippingRemaining.toLocaleString()} em produtos para o frete ser grátis.`
+        : `あと JPY ${freeShippingRemaining.toLocaleString()} のご注文で送料無料になります。`
+      : "";
+  const total = merchandise + shippingEstimate;
 
   const purchaseItems: PurchaseItem[] = validLines.map((line) => ({
     item_id: line.slug,
@@ -197,7 +207,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       "",
       `${t.subtotal}: JPY ${subtotal.toLocaleString()}`,
       ...(discount > 0 ? [`${t.discount}: -JPY ${discount.toLocaleString()}`] : []),
-      `${t.shippingEstimate}: ${shippingEstimate ? `JPY ${shippingEstimate.toLocaleString()}` : "-"}`,
+      `${t.shippingEstimate}: ${shippingLabel}`,
       `${t.total}: JPY ${total.toLocaleString()}`,
       `${t.customer}: ${customer.name || "-"}`,
       `${t.customerEmail}: ${customer.email || "-"}`,
@@ -208,7 +218,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
       `${t.city}: ${customer.city || "-"}`,
       `${t.notes}: ${customer.notes || "-"}`
     ].join("\n");
-  }, [customer, discount, language, shippingEstimate, subtotal, t.address1, t.address2, t.city, t.customer, t.customerEmail, t.customerPhone, t.discount, t.notes, t.postalCode, t.shippingEstimate, t.subtotal, t.total, total, validLines]);
+  }, [customer, discount, language, shippingLabel, subtotal, t.address1, t.address2, t.city, t.customer, t.customerEmail, t.customerPhone, t.discount, t.notes, t.postalCode, t.shippingEstimate, t.subtotal, t.total, total, validLines]);
 
   const emailHref = `mailto:${storeContact.email}?subject=${encodeURIComponent(language === "pt" ? "Novo pedido da loja" : "新しい注文希望")}&body=${encodeURIComponent(message)}`;
   const whatsappHref = storeContact.whatsappNumber
@@ -409,7 +419,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
               ) : null}
               <div>
                 <dt>{t.shippingEstimate}</dt>
-                <dd>{shippingEstimate ? `JPY ${shippingEstimate.toLocaleString()}` : "-"}</dd>
+                <dd>{shippingLabel}</dd>
               </div>
               <div>
                 <dt>{t.total}</dt>
@@ -419,6 +429,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
           </div>
 
           <p className="checkout-note">{t.shippingNote}</p>
+          {freeShippingHint ? <p className="checkout-note">{freeShippingHint}</p> : null}
 
           <div className="checkout-product-card paypal-card">
             <span className="pill">{t.paypal}</span>
@@ -429,7 +440,7 @@ export function CheckoutContent({ language: forcedLanguage }: { language?: Langu
               customer={customer}
               language={language}
               amountTotal={total}
-              shippingTotal={shippingEstimate ?? 0}
+              shippingTotal={shippingEstimate}
               items={purchaseItems}
             />
           </div>
