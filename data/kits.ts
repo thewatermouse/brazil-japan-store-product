@@ -11,6 +11,28 @@ export type Kit = {
 
 export const kits: Kit[] = [
   {
+    // Flagship: sized so the discounted total clears the free-shipping threshold
+    // (data/store.ts) while staying under 1 kg (cheapest postage band). Keep the
+    // discount small: free shipping is the real incentive and the margin left
+    // after postage is thin.
+    id: "brasil-completo",
+    slugs: [
+      "propolis-ponlee-curcuma-polen",
+      "propolis-ponlee-verde-alcoolico",
+      "macabite-red-choco-colorandina",
+      "mel-organico-mn-propolis",
+      "chocolate-onveg-70-acucar-coco",
+      "chocolate-onveg-50-leite-coco",
+      "guarana-valeso-moido"
+    ],
+    discountRate: 0.05,
+    name: { pt: "Brasil Completo", ja: "ブラジルまるごとセット" },
+    tagline: {
+      pt: "7 produtos selecionados — própolis, maca, mel, chocolates e guaraná — com frete grátis para o Japão.",
+      ja: "プロポリス、マカ、はちみつ、チョコ、グアラナの7品。日本まで送料無料。"
+    }
+  },
+  {
     id: "rotina-brasileira",
     slugs: ["propolis-ponlee-verde-alcoolico", "cafe-altinopolis-organico"],
     discountRate: 0.1,
